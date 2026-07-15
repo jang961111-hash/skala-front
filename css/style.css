@@ -1,0 +1,284 @@
+/* ==========================================
+   1. 구글 웹폰트 직접 연동 (Pretendard)
+   ========================================== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+
+/* ==========================================
+   2. 전체 배경 및 기본 텍스트 스타일링 (딥 블랙)
+   ========================================== */
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    background-color: #0b0b0d; /* 완전한 딥 블랙 */
+    color: #e2e2e6;            /* 가독성 높은 부드러운 화이트 */
+    line-height: 1.8;
+    padding: 0;
+    margin: 0;
+}
+
+/* ==========================================
+   3. [미션2-1] 공통 레이아웃 센터링 컨테이너
+   ========================================== */
+.container {
+    max-width: 800px;          /* 본문 콘텐츠 최대폭 제한 */
+    margin: 40px auto;         /* 위아래 여백을 두고 가로방향은 완벽히 가운데 정렬 */
+    padding: 0 20px;           /* 작은 화면에서 좌우 찌그러짐을 방지할 패딩 */
+    box-sizing: border-box;    /* 패딩과 테두리를 너비에 합산 계산하는 표준 설정 */
+}
+
+/* ==========================================
+   4. 제목 및 본문 기본 요소 스타일링
+   ========================================== */
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    border-bottom: 2px solid #222226;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #3b82f6;            /* 높은 가독성의 일렉트릭 블루 */
+    border-left: 4px solid #3b82f6;
+    padding-left: 12px;
+    margin-top: 45px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-top: 25px;
+}
+
+a {
+    color: #60a5fa;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+/* ==========================================
+   5. [미션2-2] myTrip.html: 여행지 전용 리뷰 카드 스타일링
+   ========================================== */
+.trip-card {
+    background-color: #121214;  /* 카드 배경색은 짙은 차콜 */
+    border: 1px solid #222226;  /* 은은한 외곽 경계 테두리 */
+    border-radius: 12px;       /* 둥근 테두리로 모던함 추가 */
+    padding: 24px;             /* 카드 안쪽에 충분한 공간 배정 */
+    margin-bottom: 30px;       /* 카드와 카드 사이의 바깥 간격 확보 */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); /* 미세한 그림자로 부유감 선사 */
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.trip-card:hover {
+    transform: translateY(-4px); /* 마우스를 올리면 카드가 살짝 위로 솟는 효과 */
+    border-color: #3b82f6;       /* 호버 시 블루 테두리 하이라이팅 */
+}
+
+.trip-card h3 {
+    margin-top: 0;             /* 카드 내부 제목 위쪽 불필요 여백 제거 */
+    margin-bottom: 15px;
+}
+
+.trip-card img {
+    width: 100%;               /* 카드의 가로 폭에 맞추어 이미지가 부드럽게 가득 차도록 세팅 */
+    height: auto;
+    border-radius: 8px;        /* 이미지 모서리 둥글게 가공 */
+    margin-bottom: 15px;
+}
+
+/* ==========================================
+   6. [미션2-3 & 가독성 픽스] myClass.html: 테이블 박스 모델 및 색상 조율
+   ========================================== */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 25px 0;
+    background-color: #121214; /* 시간표 배경은 짙은 차콜 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: hidden;          /* 모서리 라운딩 처리가 잘리지 않도록 조절 */
+}
+
+table, th, td {
+    border: 1px solid #222226 !important; /* 경계선을 은은한 블랙 그레이로 통일 */
+}
+
+th {
+    background-color: #1a1a1e !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    padding: 14px 12px;        /* th 안쪽 여백 증가로 숨통 확보 */
+}
+
+td {
+    padding: 12px 14px;        /* td 안쪽 여백 설정 */
+    color: #f1f3f5 !important; /* 가독성 높은 백색 계열 글자색 */
+}
+
+/* 첫 번째 열 (시간대 영역) 가독성 에러 패치 유지 */
+td:first-child {
+    background-color: #18181c !important;
+    color: #e2e2e6 !important;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* 정규 수업 구간 */
+td[rowspan] {
+    background-color: #131b2e !important; /* 다크 네이비 블루 */
+    color: #93c5fd !important;             /* 대비가 높은 소프트 블루 텍스트 */
+    font-weight: 500;
+}
+
+/* 점심시간 */
+td[colspan] {
+    background-color: #211c12 !important; /* 다크 브라운 카라멜 */
+    color: #fbbf24 !important;             /* 골드 옐로우 텍스트 */
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ==========================================
+   7. [★미션3 통합 반영] 가독성 높은 회원가입 폼 전용 스타일링
+   ========================================== */
+
+/* 7-1) Fieldset 그룹 테두리 정교하게 다듬기 */
+fieldset {
+    border: 1px solid #2a2a30;        /* 얇고 심플한 다크 그레이 경계선 */
+    border-radius: 12px;             /* 모서리를 부드러운 라운드형으로 교정 */
+    background-color: #121214;       /* 입력창 배경을 차분한 차콜 톤으로 안착 */
+    padding: 24px 30px;              /* 좌우 충분한 숨통을 트여 가독성 확보 */
+    margin-bottom: 30px;             /* 그룹과 그룹 사이의 부드러운 레이아웃 마진 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* 그룹 테두리 상단 타이틀 스타일 최적화 */
+legend {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0 12px;
+}
+
+/* 폼 단락 및 기본 라벨 가독성 여백 */
+fieldset p {
+    margin: 18px 0;
+}
+
+fieldset label {
+    display: inline-block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+
+/* 7-2) 입력창 크기 키우기 및 다크 모드 포커스 제어 */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    font-family: inherit;            /* 프리텐다드 폰트 적용 */
+    font-size: 0.95rem;
+    background-color: #1a1a1e;       /* 한 톤 더 어두운 폼 배경색 */
+    border: 1px solid #2a2a30;       /* 은은한 경계 조화 */
+    color: #ffffff;
+    padding: 12px 16px;              /* 기존보다 크기를 크게 넓혀 조작성 극대화 */
+    border-radius: 8px;              /* 둥근 테두리 통일 */
+    box-sizing: border-box;          /* 레이아웃 깨짐을 방지하는 상자 모델 계산법 */
+    width: 100%;                     /* 기본 가로 폭 확장 */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 인풋창 마우스 선택(포커스) 시 트렌디한 포커스 효과 */
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #3b82f6;           /* 산뜻한 일렉트릭 블루 테두리 */
+    outline: none;                   /* 투박한 브라우저 아웃라인 강제 제거 */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); /* 미세한 광원 효과 */
+}
+
+/* 
+  ★ 성별 선택(radio) 및 관심 분야(checkbox) 정렬 오류 해결:
+  인라인 정렬이 유지되도록 가로 전체 공간을 차지하지 않게 가로 크기(width)를 격리합니다.
+*/
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto !important;
+    margin-right: 6px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* 라디오/체크박스 옆 텍스트 라벨이 한 줄에 자연스럽게 흐르도록 유도 */
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    display: inline-block;
+    margin-bottom: 0;
+    margin-right: 15px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* 7-3) 제출 및 초기화 버튼 꾸미기 */
+input[type="submit"],
+input[type="reset"] {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 14px 28px;              /* 조작이 편리하게 단정하고 도톰한 영역 설정 */
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+/* "동의하고 회원가입" 메인 액션 버튼 */
+input[type="submit"] {
+    background-color: #3b82f6;       /* 청량하고 트렌디한 핵심 포인트 블루 */
+    color: #ffffff;
+    margin-right: 12px;
+}
+
+input[type="submit"]:hover {
+    background-color: #2563eb;       /* 호버 시 묵직한 블루 톤으로 부드러운 연출 */
+}
+
+input[type="submit"]:active {
+    transform: scale(0.98);          /* 마우스 클릭 시 가볍게 밀려 들어가는 역동성 */
+}
+
+/* "다시 작성" 서브 액션 버튼 */
+input[type="reset"] {
+    background-color: #2a2a30;       /* 은은하고 차분한 다크 모노톤 */
+    color: #cbd5e1;
+}
+
+input[type="reset"]:hover {
+    background-color: #3f3f46;       /* 살짝 더 투명도가 걷힌 회색 */
+    color: #ffffff;
+}
+
+input[type="reset"]:active {
+    transform: scale(0.98);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #222226;
+    margin: 35px 0;
+}

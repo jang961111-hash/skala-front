@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKALA-FRONT | 회원가입</title>
+    <!-- 공통 스타일시트 연동 (css 폴더와 html 폴더의 상대경로 검증 완료) -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- [미션 2-1] 박스 모델 센터링 레이아웃 컨테이너 -->
+    <div class="container">
+
+        <h1>👤 회원가입</h1>
+        <p>SKALA-FRONT 플랫폼 회원가입을 진심으로 환영합니다. 당신의 성장을 응원합니다!</p>
+        <hr>
+
+        <form action="signUpResult.html" method="get">
+
+            <!-- 1. 계정 정보 그룹 -->
+            <!-- [미션 3-1] style.css의 부드러운 라운드 보더와 다크 차콜 배경이 적용되는 fieldset -->
+            <fieldset>
+                <legend>🔐 계정 정보</legend>
+                <p>
+                    <label for="userId">아이디:</label>
+                    <input type="text" id="userId" name="userId" placeholder="4~15자 영문/숫자 입력" minlength="4" maxlength="15" required>
+                    <small>(필수)</small>
+                </p>
+                <p>
+                    <label for="userPw">비밀번호:</label>
+                    <input type="password" id="userPw" name="userPw" placeholder="8자 이상 입력" minlength="8" required>
+                    <small>(필수)</small>
+                </p>
+                <p>
+                    <label for="userEmail">이메일:</label>
+                    <!-- [이메일 검증] type="email"로 엄격하게 형식을 체크하고 list를 통해 접미사를 스마트하게 연동합니다 -->
+                    <input type="email" id="userEmail" name="userEmail" list="emailDomains" placeholder="example@domain.com" required>
+                    <small>(필수 - 아이디 입력 후 아래에서 도메인을 바로 선택할 수 있습니다)</small>
+
+                    <datalist id="emailDomains">
+                        <option value="@gmail.com">구글 (gmail.com)</option>
+                        <option value="@naver.com">네이버 (naver.com)</option>
+                        <option value="@kakao.com">카카오 (kakao.com)</option>
+                        <option value="@hanmail.net">한메일 (hanmail.net)</option>
+                    </datalist>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- 2. 개인 프로필 정보 그룹 -->
+            <fieldset>
+                <legend>📋 개인 프로필 정보</legend>
+                <p>
+                    <label for="userName">이름:</label>
+                    <input type="text" id="userName" name="userName" placeholder="실명을 입력하세요" required>
+                </p>
+                <p>
+                    <label for="userBirth">생년월일:</label>
+                    <input type="date" id="userBirth" name="userBirth" required>
+                </p>
+                <p>
+                    성별:
+                    <input type="radio" id="genderM" name="gender" value="male">
+                    <label for="genderM">남성</label>
+                    
+                    <input type="radio" id="genderF" name="gender" value="female">
+                    <label for="genderF">여성</label>
+                    
+                    <input type="radio" id="genderN" name="gender" value="none" checked>
+                    <label for="genderN">선택안함</label>
+                </p>
+                <p>
+                    <strong>관심 분야 (중복 선택 가능):</strong><br>
+                    <input type="checkbox" id="interestFront" name="interest" value="frontend">
+                    <label for="interestFront">웹 프론트엔드 (Vue.js/HTML)</label><br>
+                    
+                    <input type="checkbox" id="interestUI" name="interest" value="uiux">
+                    <label for="interestUI">UI/UX 디자인 표준</label><br>
+                    
+                    <input type="checkbox" id="interestBack" name="interest" value="backend">
+                    <label for="interestBack">백엔드 & 데이터베이스</label><br>
+                    
+                    <input type="checkbox" id="interestCloud" name="interest" value="cloud">
+                    <label for="interestCloud">클라우드 & 인프라</label><br>
+                    
+                    <input type="checkbox" id="interestAI" name="interest" value="ai">
+                    <label for="interestAI">Generative AI 및 LLM 서비스 설계</label>
+                </p>
+                <p>
+                    <label for="joinRoute">가입 경로:</label>
+                    <select id="joinRoute" name="joinRoute" required>
+                        <option value="" disabled selected>-- 선택해 주세요 --</option>
+                        <option value="search">포털 사이트 검색</option>
+                        <option value="recommend">지인 및 팀원 추천</option>
+                        <option value="sns">SNS 및 홍보 콘텐츠</option>
+                        <option value="skala">SKALA 아카데미 교육 과정 연계</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- 3. 자기소개 그룹 -->
+            <fieldset>
+                <legend>✍️ 자기소개</legend>
+                <p>
+                    <label for="userIntro">나를 표현하는 한 줄 소개 또는 가입 인사:</label><br>
+                    <!-- cols 속성을 제거하여 CSS의 정밀한 가로 정렬(width: 100%)을 정량적으로 유도합니다 -->
+                    <textarea id="userIntro" name="userIntro" rows="5" placeholder="여기에 내용을 입력하세요 (최대 200자)" maxlength="200"></textarea>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- [미션 3-3] 크기와 호버, 클릭 피드백이 고도화된 메인/서브 Action 버튼 구조 -->
+            <input type="submit" value="동의하고 회원가입">
+            <input type="reset" value="다시 작성">
+
+        </form>
+    </div>
+</body>
+</html>
