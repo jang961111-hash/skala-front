@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byeongheon's Universe | Sign Up</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../script/theme.js"></script>
+</head>
+<body>
+    <!-- [Extra] Theme toggle + language switch -->
+    <div class="page-tools">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">☀️</button>
+        <a class="lang-toggle" href="signUp.html" title="이 페이지를 한국어로 보기">한국어</a>
+    </div>
+
+    <div class="container">
+
+        <h1>👤 Sign Up</h1>
+        <p>Welcome to the SKALA-FRONT platform. We're cheering for your growth!</p>
+        <hr>
+
+        <!-- The form submits via GET so the inputs appear as query parameters on the result page -->
+        <form action="signUpResult-en.html" method="get">
+
+            <!-- 1. Account information group -->
+            <fieldset>
+                <legend>🔐 Account Information</legend>
+                <p>
+                    <label for="userId">Username:</label>
+                    <input type="text" id="userId" name="userId" placeholder="4-15 letters/digits" minlength="4" maxlength="15" required>
+                    <small>(required)</small>
+                </p>
+                <p>
+                    <label for="userPw">Password:</label>
+                    <input type="password" id="userPw" name="userPw" placeholder="At least 8 characters" minlength="8" required>
+                    <small>(required)</small>
+                </p>
+                <p>
+                    <label for="userEmail">Email:</label>
+                    <input type="email" id="userEmail" name="userEmail" list="emailDomains" placeholder="example@domain.com" required>
+                    <small>(required — pick a domain suggestion below after typing your ID)</small>
+
+                    <datalist id="emailDomains">
+                        <option value="@gmail.com">Google (gmail.com)</option>
+                        <option value="@naver.com">Naver (naver.com)</option>
+                        <option value="@kakao.com">Kakao (kakao.com)</option>
+                        <option value="@hanmail.net">Hanmail (hanmail.net)</option>
+                    </datalist>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- 2. Personal profile group -->
+            <fieldset>
+                <legend>📋 Personal Profile</legend>
+                <p>
+                    <label for="userName">Name:</label>
+                    <input type="text" id="userName" name="userName" placeholder="Enter your full name" required>
+                </p>
+                <p>
+                    <label for="userBirth">Date of birth:</label>
+                    <input type="date" id="userBirth" name="userBirth" required>
+                </p>
+                <p>
+                    Gender:
+                    <input type="radio" id="genderM" name="gender" value="male">
+                    <label for="genderM">Male</label>
+
+                    <input type="radio" id="genderF" name="gender" value="female">
+                    <label for="genderF">Female</label>
+
+                    <input type="radio" id="genderN" name="gender" value="none" checked>
+                    <label for="genderN">Prefer not to say</label>
+                </p>
+                <p>
+                    <strong>Areas of interest (select all that apply):</strong><br>
+                    <input type="checkbox" id="interestFront" name="interest" value="frontend">
+                    <label for="interestFront">Web Front-end (Vue.js/HTML)</label><br>
+
+                    <input type="checkbox" id="interestUI" name="interest" value="uiux">
+                    <label for="interestUI">UI/UX Design Standards</label><br>
+
+                    <input type="checkbox" id="interestBack" name="interest" value="backend">
+                    <label for="interestBack">Back-end &amp; Databases</label><br>
+
+                    <input type="checkbox" id="interestCloud" name="interest" value="cloud">
+                    <label for="interestCloud">Cloud &amp; Infrastructure</label><br>
+
+                    <input type="checkbox" id="interestAI" name="interest" value="ai">
+                    <label for="interestAI">Generative AI &amp; LLM Service Design</label>
+                </p>
+                <p>
+                    <label for="joinRoute">How did you find us?</label>
+                    <select id="joinRoute" name="joinRoute" required>
+                        <option value="" disabled selected>-- Please choose --</option>
+                        <option value="search">Web search</option>
+                        <option value="recommend">Friend or teammate referral</option>
+                        <option value="sns">Social media &amp; promotions</option>
+                        <option value="skala">SKALA Academy program</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- 3. Introduction group -->
+            <fieldset>
+                <legend>✍️ About You</legend>
+                <p>
+                    <label for="userIntro">A one-line introduction or greeting:</label><br>
+                    <textarea id="userIntro" name="userIntro" rows="5" placeholder="Write here (up to 200 characters)" maxlength="200"></textarea>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <input type="submit" value="Agree &amp; Sign Up">
+            <input type="reset" value="Reset Form">
+
+        </form>
+    </div>
+</body>
+</html>

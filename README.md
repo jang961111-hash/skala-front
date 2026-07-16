@@ -1,13 +1,16 @@
 # SKALA-FRONT — 장병헌의 유니버스 🚀
 
 SKALA Academy Full-stack Engineering 과정의 HTML / CSS / JavaScript 실습 과제를 하나의 **개인 포털 사이트**로 통합한 프로젝트입니다.
-프레임워크·빌드 도구 없이 **순수 HTML5 + CSS3 + Vanilla JavaScript(ES Modules)** 만으로 작성했으며, 다크 테마 기반의 통일된 디자인 시스템을 전 페이지에 적용했습니다.
+프레임워크·빌드 도구 없이 **순수 HTML5 + CSS3 + Vanilla JavaScript(ES Modules)** 만으로 작성했으며, CSS 변수 기반 디자인 시스템으로 **주/야간 테마**와 **한/영 이중 언어**를 전 페이지에서 지원합니다.
+
+**🔗 Live Demo: <https://jang961111-hash.github.io/skala-front/>** (GitHub Pages 자동 배포)
 
 | 항목 | 내용 |
 |---|---|
-| 기술 스택 | HTML5, CSS3 (Flexbox·Grid·Media Query·Animation), Vanilla JS (DOM·Event·fetch·async/await·ES Modules) |
+| 기술 스택 | HTML5, CSS3 (Custom Property·Flexbox·Grid·Media Query·Animation), Vanilla JS (DOM·Event·fetch·async/await·ES Modules·localStorage) |
 | 폰트 | [Google Fonts — Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR) |
 | 외부 API | [Open-Meteo](https://open-meteo.com/) 실시간 기상 데이터 (무료·인증키 불필요) |
+| 추가 기능 | 🌗 주/야간 테마 전환 (선택 자동 저장) · 🌐 한/영 페이지 전환 (JS 위젯 문구까지 번역) |
 
 ---
 
@@ -36,22 +39,25 @@ python3 -m http.server 8000
 
 ```
 SKALA-FRONT/
-├── html/                  # 모든 페이지
+├── index.html             # GitHub Pages 루트 → html/index.html 자동 이동
+├── html/                  # 모든 페이지 (각 페이지는 *-en.html 영어 버전 보유)
 │   ├── index.html         #   메인 포털 Hub (nav·main·aside + JS 위젯)
 │   ├── myProfile.html     #   나의 소개 (ul·ol·dl)
 │   ├── myClass.html       #   주간 강의 일정표 (table + rowspan/colspan)
 │   ├── myHoliday.html     #   휴일 일과 (h1·h2·br·p·mark)
 │   ├── myTrip.html        #   여행 앨범 (audio·img·video + Grid)
 │   ├── signUp.html        #   회원가입 폼 (form GET → signUpResult)
-│   └── signUpResult.html  #   가입 완료 안내
+│   ├── signUpResult.html  #   가입 완료 안내
+│   └── *-en.html          #   위 7개 페이지의 영어 번역 버전 (index-en.html 등)
 ├── css/
-│   └── style.css          # 전 페이지 공통 스타일 (미션별 번호 주석으로 구획)
+│   └── style.css          # 전 페이지 공통 스타일 (CSS 변수 테마 + 미션별 번호 주석 구획)
 ├── script/
-│   ├── upDown.js          # Up-Down 숫자 맞추기 게임
-│   ├── grade.js           # 3과목 성적 계산기
-│   ├── bag.js             # 내 가방 속 물품 출력
+│   ├── theme.js           # [추가] 주/야간 테마 전환 + localStorage 저장
+│   ├── upDown.js          # Up-Down 숫자 맞추기 게임 (한/영 지원)
+│   ├── grade.js           # 3과목 성적 계산기 (한/영 지원)
+│   ├── bag.js             # 내 가방 속 물품 출력 (한/영 지원)
 │   ├── weatherAPI.js      # [모듈] Open-Meteo 데이터 수집 (export)
-│   └── realtimeInfo.js    # [모듈] 날씨 UI 렌더링 (import + DOM 조작)
+│   └── realtimeInfo.js    # [모듈] 날씨 UI 렌더링 (import + DOM 조작, 한/영 지원)
 ├── media/                 # 이미지·배경음악·영상 리소스
 └── screenshots/           # README용 페이지 스크린샷
 ```
@@ -110,6 +116,30 @@ SKALA-FRONT/
 
 ---
 
+## 🌗 추가 구현 기능 (지시되지 않은 추가 실습)
+
+### 1. 주/야간 테마 전환
+
+모든 페이지 우상단의 ☀️/🌙 버튼으로 야간(기본) ↔ 주간 모드를 전환할 수 있습니다.
+
+- `css/style.css`의 색상 전체를 **CSS Custom Property(변수)** 로 중앙 관리하고, `<html data-theme="light">` 속성 하나로 전 페이지 팔레트가 일괄 전환됩니다.
+- 선택한 테마는 **localStorage**에 저장되어 페이지 이동·재방문 시에도 유지되며, `script/theme.js`가 렌더링 전에 적용해 화면 번쩍임(FOUC)이 없습니다.
+- 배경·텍스트에 트랜지션을 적용해 전환 순간이 부드럽게 크로스페이드됩니다.
+
+![주간 모드 스크린샷](screenshots/index-light.png)
+
+### 2. 한/영 페이지 전환
+
+우상단의 EN/한국어 버튼으로 **7개 페이지 전부** 영어 버전(`*-en.html`)을 오갈 수 있습니다.
+
+- 단순 기계 번역이 아닌, 페이지 톤에 맞춘 자연스러운 영어 문장으로 작성했습니다.
+- `<html lang>` 값을 JS가 감지해 **게임·성적 계산기·가방·날씨 위젯의 prompt/alert 문구까지 언어가 함께 전환**됩니다.
+- 영어 회원가입 폼은 `signUpResult-en.html`로 제출되어 언어 흐름이 끊기지 않습니다.
+
+![영어 페이지 스크린샷](screenshots/index-en.png)
+
+---
+
 ## ⚡ JavaScript 기능 상세
 
 | 기능 | 파일 | 핵심 구현 |
@@ -118,6 +148,7 @@ SKALA-FRONT/
 | 📊 성적 계산기 | `script/grade.js` | `subjects` 배열 + `for` 루프로 3과목 연속 입력, 평균 60점 기준 합격 판정, 잘못된 입력 시 해당 과목 재입력 유도 |
 | 🎒 내 가방 보기 | `script/bag.js` | 소지품 객체 배열 `myBag` 을 `for...in` 으로 순회, 종류·총 수량 집계 후 alert 출력 |
 | ☁️ 실시간 날씨 | `script/weatherAPI.js` + `script/realtimeInfo.js` | **모듈 분리**: 데이터 계층(`export async function getLiveWeather`)과 UI 계층(import + `change` 이벤트 + `innerHTML`)을 분리. `fetch` + `async/await` 로 Open-Meteo API 호출, 로딩 중 ⏳ 표시 → 기온·습도 렌더링, 온도별 아이콘·테마색 동적 매핑, 실패 시 예외 뷰 |
+| 🌗 테마 전환 | `script/theme.js` | `data-theme` 속성 토글 + localStorage 저장, 렌더링 전 적용으로 FOUC 방지, 버튼 아이콘·툴팁 동적 갱신 |
 
 ---
 
@@ -159,6 +190,9 @@ SKALA-FRONT/
 | JS | 날씨 DOM/이벤트 | select·#weather-box·change·innerHTML | `html/index.html` + `script/realtimeInfo.js` |
 | JS | 날씨 비동기 | fetch·async/await·로딩 표시·온도/습도 | `script/weatherAPI.js` |
 | JS | 날씨 모듈분리 | export / import / type="module" | `script/weatherAPI.js` + `script/realtimeInfo.js` |
+| 추가 실습 | 주/야간 테마 전환 | CSS 변수·data-theme·localStorage | `css/style.css` §2 + `script/theme.js` |
+| 추가 실습 | 한/영 페이지 전환 | lang 감지·JS 문구 i18n·영어 페이지 7종 | `html/*-en.html` + 각 script |
+| 추가 실습 | GitHub Pages 배포 | 정적 호스팅·루트 리다이렉트 | `index.html` + [Live Demo](https://jang961111-hash.github.io/skala-front/) |
 
 각 HTML 파일에는 `<!-- [과제: ...] 필수 Element: ... -->` 형식의 주석으로 해당 블록이 어떤 과제 요구사항을 충족하는지 명시해 두었습니다.
 

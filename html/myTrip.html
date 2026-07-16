@@ -6,9 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>장병헌의 유니버스 | 여행 앨범</title>
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../script/theme.js"></script>
 </head>
 
 <body>
+    <!-- [추가 실습] 주/야간 테마 전환 + 한/영 페이지 전환 -->
+    <div class="page-tools">
+        <button id="theme-toggle" type="button" aria-label="테마 전환">☀️</button>
+        <a class="lang-toggle" href="myTrip-en.html" title="View this page in English">EN</a>
+    </div>
+
     <!-- [과제: 나의 여행지] 필수 Element: <audio><source> <img> <video><source> / 리소스는 media 폴더 사용 -->
     <!-- [미션 2-1] 박스 모델 센터링 레이아웃 컨테이너 -->
     <div class="container">
@@ -72,17 +79,17 @@
         <hr>
 
         <!-- 필수: <video><source> 여행 브이로그 영상 (poster 썸네일 포함) -->
-        <div class="vlog-section" style="margin: 30px 0; padding: 24px; background-color: #121214; border: 1px solid #222226; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.4);">
-            <h2 style="margin-top: 0; color: #ffffff;">🎬 일상 브이로그 : 비 온 뒤 갬, 그리고 무지개🌈</h2>
-            <p style="color: #a1a1aa; line-height: 1.7; font-size: 0.95rem;">
-                유난히 고단했던 하루의 퇴근길, 문득 고개를 들었을 때 하늘을 수놓은 무지개를 만났습니다. 
-                세차게 쏟아지는 소나기 뒤에 비로소 하늘이 가장 맑게 개어 가듯이, 
-                우리가 겪는 차가운 시련과 뜨거운 고통의 터널 끝에는 반드시 눈부신 기쁨과 따스한 행복이 기다리고 있을 것입니다. 
+        <div class="vlog-section">
+            <h2>🎬 일상 브이로그 : 비 온 뒤 갬, 그리고 무지개🌈</h2>
+            <p class="vlog-text">
+                유난히 고단했던 하루의 퇴근길, 문득 고개를 들었을 때 하늘을 수놓은 무지개를 만났습니다.
+                세차게 쏟아지는 소나기 뒤에 비로소 하늘이 가장 맑게 개어 가듯이,
+                우리가 겪는 차가운 시련과 뜨거운 고통의 터널 끝에는 반드시 눈부신 기쁨과 따스한 행복이 기다리고 있을 것입니다.
                 치열하게 달려온 어제를 위로하며, 더 빛날 내일을 향해 조용히 쉼표를 찍어봅니다.
             </p>
-            
-            <div style="max-width: 480px; margin: 25px auto 10px auto; border-radius: 8px; overflow: hidden; border: 1px solid #2a2a30; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-                <video controls style="width: 100%; height: 270px; object-fit: cover; display: block;" poster="../media/rainbow-poster.jpg">
+
+            <div class="vlog-video">
+                <video controls poster="../media/rainbow-poster.jpg">
                     <source src="../media/rainbow.mp4" type="video/mp4">
                     브라우저가 비디오 태그를 지원하지 않습니다.
                 </video>

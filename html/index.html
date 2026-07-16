@@ -6,9 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>장병헌의 유니버스 🚀</title>
     <link rel="stylesheet" href="../css/style.css">
+    <!-- [추가 실습] 주/야간 테마 전환 (렌더링 전에 저장된 테마 적용을 위해 head에서 로드) -->
+    <script src="../script/theme.js"></script>
 </head>
 
 <body>
+
+    <!-- [추가 실습] 우상단 고정 도구: 주/야간 테마 전환 버튼 + 한/영 페이지 전환 링크 -->
+    <div class="page-tools">
+        <button id="theme-toggle" type="button" aria-label="테마 전환">☀️</button>
+        <a class="lang-toggle" href="index-en.html" title="View this page in English">EN</a>
+    </div>
 
     <!-- [과제: 포털 Hub] 필수 Element: <nav> <main> <aside> / [과제: 바로가기] <a> 링크 -->
     <!-- [미션 2-1] 박스 모델 센터링 레이아웃 컨테이너 -->
@@ -43,12 +51,12 @@
 
                 <article>
                     <h3>📢 최근 공지 및 업데이트</h3>
-                    <p><strong>[업데이트] 여행 앨범에 무한 반복 배경음악 및 사진첩 경로 패치 완료!</strong></p>
+                    <p><strong>[업데이트] 주/야간 테마 전환과 한/영 페이지 전환 기능 오픈!</strong></p>
                     <p>
-                        오디오 자동 재생 관련 최신 브라우저 정책을 분석하고, 로컬 디렉터리 경로를 정밀 재조정하여
-                        시각적 흐름과 배경 음악이 완벽히 조화되는 여행 앨범 고도화를 마쳤습니다.
+                        우상단의 ☀️ 버튼으로 주간·야간 모드를 자유롭게 오갈 수 있고(선택은 자동 저장),
+                        EN 버튼을 누르면 모든 페이지를 영어로도 감상할 수 있도록 사이트를 고도화했습니다.
                     </p>
-                    <p><small>작성일: 2026년 7월 15일</small></p>
+                    <p><small>작성일: 2026년 7월 16일</small></p>
                 </article>
 
                 <br>
@@ -72,50 +80,34 @@
                 </p>
 
                 <!-- [과제: Up-Down 숫자 맞추기] aside 내 section에 게임 시작 버튼 배치 → /script/upDown.js startGame() -->
-                <section class="game-section" style="margin-top: 25px; border-top: 1px solid #222226; padding-top: 15px;">
+                <section class="game-section aside-section">
                     <h3>🎮 미니 게임 존</h3>
                     <p>심심할 때 즐기는 Up-Down 숫자 맞추기!</p>
-                    <button onclick="startGame()" style="
-                        font-family: inherit; font-size: 0.9rem; font-weight: 700;
-                        background-color: #3b82f6; color: #ffffff; border: none;
-                        padding: 10px 18px; border-radius: 6px; cursor: pointer; width: 100%;
-                        transition: background-color 0.2s ease;
-                    " onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">
+                    <button class="btn-primary" onclick="startGame()">
                         🎲 게임 시작하기
                     </button>
                 </section>
 
                 <!-- [과제: 성적 계산기 / 내 가방 보기] → /script/grade.js checkGrade(), /script/bag.js showMyBag() -->
-                <section class="tool-section" style="margin-top: 25px; border-top: 1px solid #222226; padding-top: 15px;">
+                <section class="tool-section aside-section">
                     <h3>🛠️ 미니 도구 존</h3>
                     <p>유용한 자바스크립트 가젯 컬렉션</p>
-                    
-                    <button onclick="checkGrade()" style="
-                        font-family: inherit; font-size: 0.9rem; font-weight: 700;
-                        background-color: #212529; color: #f1f3f5; border: 1px solid #343a40;
-                        padding: 10px 18px; border-radius: 6px; cursor: pointer; width: 100%;
-                        margin-bottom: 10px;
-                        transition: background-color 0.2s ease, border-color 0.2s ease;
-                    " onmouseover="this.style.backgroundColor='#343a40'; this.style.borderColor='#495057';" onmouseout="this.style.backgroundColor='#212529'; this.style.borderColor='#343a40';">
+
+                    <button class="btn-ghost btn-stack" onclick="checkGrade()">
                         📊 성적 계산 시작
                     </button>
 
-                    <button onclick="showMyBag()" style="
-                        font-family: inherit; font-size: 0.9rem; font-weight: 700;
-                        background-color: #212529; color: #f1f3f5; border: 1px solid #343a40;
-                        padding: 10px 18px; border-radius: 6px; cursor: pointer; width: 100%;
-                        transition: background-color 0.2s ease, border-color 0.2s ease;
-                    " onmouseover="this.style.backgroundColor='#343a40'; this.style.borderColor='#495057';" onmouseout="this.style.backgroundColor='#212529'; this.style.borderColor='#343a40';">
+                    <button class="btn-ghost" onclick="showMyBag()">
                         🎒 내 가방 속 보기
                     </button>
                 </section>
 
                 <!-- [과제: 실시간 날씨] 필수: <select id="city-select"> + <div id="weather-box"> / change 이벤트 + innerHTML DOM 조작 -->
-                <section class="weather-section" style="margin-top: 25px; border-top: 1px solid #222226; padding-top: 15px;">
+                <section class="weather-section aside-section">
                     <h3>☁️ 실시간 기상 관측소</h3>
                     <p>원하는 관측 도시를 선택해 보세요.</p>
-                    
-                    <select id="city-select" style="margin-bottom: 10px;">
+
+                    <select id="city-select">
                         <option value="none">-- 도시 선택 --</option>
                         <option value="35.1595,126.8526">광주광역시 (Gwangju)</option>
                         <option value="37.5665,126.9780">서울특별시 (Seoul)</option>
@@ -125,7 +117,7 @@
                     </select>
 
                     <div id="weather-box">
-                        <div style="color: #8a8a93; font-size: 0.9rem; text-align: center; padding: 20px 0;">
+                        <div class="weather-placeholder">
                             도시를 선택하시면 좌표가 표시됩니다. 🌍
                         </div>
                     </div>

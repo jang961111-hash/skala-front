@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byeongheon's Universe 🚀</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- [Extra] Day/night theme toggle (loaded in head to apply the saved theme before paint) -->
+    <script src="../script/theme.js"></script>
+</head>
+
+<body>
+
+    <!-- [Extra] Fixed top-right tools: theme toggle + language switch -->
+    <div class="page-tools">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">☀️</button>
+        <a class="lang-toggle" href="index.html" title="이 페이지를 한국어로 보기">한국어</a>
+    </div>
+
+    <!-- English version of the portal hub (nav / main / aside semantic layout) -->
+    <div class="container">
+        <header>
+            <h1>Byeongheon's Universe 🚀</h1>
+            <p>A personal portal hub that brings together my profile, studies, travel memories, and sign-up form in one place.</p>
+        </header>
+
+        <hr>
+
+        <nav class="hub-nav">
+            <h3>📂 Quick Links</h3>
+            <ul>
+                <li><a href="myProfile-en.html">About Me (Profile)</a></li>
+                <li><a href="myClass-en.html">Weekly Schedule (Class)</a></li>
+                <li><a href="myHoliday-en.html">Holiday Routine (Holiday)</a></li>
+                <li><a href="myTrip-en.html">Travel Album (Album)</a></li>
+                <li><a href="signUp-en.html">Sign Up</a></li>
+            </ul>
+        </nav>
+
+        <hr>
+
+        <div class="content-wrapper">
+            <main>
+                <h2>📌 Today's Highlights</h2>
+
+                <article>
+                    <h3>📢 Latest News &amp; Updates</h3>
+                    <p><strong>[Update] Day/night theme toggle and Korean/English switching are now live!</strong></p>
+                    <p>
+                        Use the ☀️ button in the top-right corner to switch between light and dark mode
+                        (your choice is remembered automatically), and the language button to enjoy every
+                        page in Korean or English.
+                    </p>
+                    <p><small>Posted: July 16, 2026</small></p>
+                </article>
+
+                <br>
+
+                <article>
+                    <h3>📸 Best Shot of the Month</h3>
+                    <p>
+                        <img src="../media/gwangju.jpg" alt="A scene from Gwangju" width="480"><br>
+                        <small>The vibrant city of Gwangju — the steady center of my life (taken in 2026)</small>
+                    </p>
+                </article>
+            </main>
+
+            <aside class="hub-aside">
+                <h3>📍 Live Info</h3>
+                <p><strong>Current location:</strong> Gwangsan-gu, Gwangju 📍</p>
+                <p>
+                    <strong>Recommended learning site:</strong><br>
+                    <a href="https://www.w3schools.com" target="_blank">W3Schools Online Reference</a>
+                </p>
+
+                <section class="game-section aside-section">
+                    <h3>🎮 Mini Game Zone</h3>
+                    <p>Up-Down number guessing — a perfect little break!</p>
+                    <button class="btn-primary" onclick="startGame()">
+                        🎲 Start Game
+                    </button>
+                </section>
+
+                <section class="tool-section aside-section">
+                    <h3>🛠️ Mini Tool Zone</h3>
+                    <p>A collection of handy JavaScript gadgets</p>
+
+                    <button class="btn-ghost btn-stack" onclick="checkGrade()">
+                        📊 Grade Calculator
+                    </button>
+
+                    <button class="btn-ghost" onclick="showMyBag()">
+                        🎒 What's in My Bag
+                    </button>
+                </section>
+
+                <section class="weather-section aside-section">
+                    <h3>☁️ Live Weather Station</h3>
+                    <p>Pick a city to observe.</p>
+
+                    <select id="city-select">
+                        <option value="none">-- Select a city --</option>
+                        <option value="35.1595,126.8526">Gwangju</option>
+                        <option value="37.5665,126.9780">Seoul</option>
+                        <option value="35.1796,129.0756">Busan</option>
+                        <option value="37.2636,127.0286">Suwon</option>
+                        <option value="33.4996,126.5312">Jeju</option>
+                    </select>
+
+                    <div id="weather-box">
+                        <div class="weather-placeholder">
+                            Select a city to see its coordinates. 🌍
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <hr>
+
+        <footer>
+            <p>Contact: <a href="mailto:jang961111@gmail.com">jang961111@gmail.com</a></p>
+            <p><small>© 2026 Byeongheon Jang Portfolio. Built entirely with standards-compliant semantic HTML5.</small></p>
+        </footer>
+    </div>
+
+    <script src="../script/upDown.js"></script>
+    <script src="../script/grade.js"></script>
+    <script src="../script/bag.js"></script>
+    <script type="module" src="../script/realtimeInfo.js"></script>
+</body>
+
+</html>
