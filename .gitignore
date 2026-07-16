@@ -3,3 +3,7 @@
 
 # Editor settings
 .vscode/
+
+# Project docs and local guidance
+/docs/
+CLAUDE.md
