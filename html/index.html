@@ -6,13 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>장병헌의 유니버스 🚀</title>
     <link rel="stylesheet" href="../css/style.css">
-
 </head>
 
 <body>
 
     <div class="container">
-        <!-- 헤더 영역: 사이트의 대제목 및 환영 인사 -->
+        <!-- 헤더 영역 -->
         <header>
             <h1>장병헌의 유니버스 🚀</h1>
             <p>저의 프로필, 학습 내용, 여행 기록, 가입 양식을 한 곳에 모아둔 포털 Hub 페이지입니다.</p>
@@ -20,76 +19,69 @@
 
         <hr>
 
-        <!-- [필수 1] <nav>: 다른 파일로 유기적으로 이동하는 메뉴 링크 탑재 -->
-        <nav>
+        <!-- [필수 1] <nav>: Flexbox가 적용될 바로가기 영역 -->
+        <nav class="hub-nav">
             <h3>📂 바로가기 메뉴</h3>
             <ul>
-                <li>
-                    <a href="myProfile.html">소개 (Profile)</a>
-                </li>
-                <li>
-                    <a href="myClass.html">수업 시간표 (Class)</a>
-                </li>
-                <li>
-                    <a href="myHoliday.html">휴일 계획 (Holiday)</a>
-                </li>
-                <li>
-                    <a href="myTrip.html">여행 앨범 (Album)</a>
-                </li>
-                <li>
-                    <a href="signUp.html">회원가입 (Sign Up)</a>
-                </li>
+                <li><a href="myProfile.html">소개 (Profile)</a></li>
+                <li><a href="myClass.html">수업 시간표 (Class)</a></li>
+                <li><a href="myHoliday.html">휴일 계획 (Holiday)</a></li>
+                <li><a href="myTrip.html">여행 앨범 (Album)</a></li>
+                <li><a href="signUp.html">회원가입 (Sign Up)</a></li>
             </ul>
         </nav>
 
         <hr>
 
-        <!-- [필수 2] <main>: 핵심 콘텐츠가 위치하는 본문 영역 선언 -->
-        <main>
-            <h2>📌 오늘의 주요 소식</h2>
+        <!-- 
+          ★ 구조 변경 포인트: 
+          main과 aside를 가로로 배치하기 위해 공통 부모 요소인 .content-wrapper를 신설했습니다.
+        -->
+        <div class="content-wrapper">
+            <!-- [필수 2] <main>: 본문 영역 -->
+            <main>
+                <h2>📌 오늘의 주요 소식</h2>
 
-            <!-- 최근 공지 및 업데이트 정보 단락 -->
-            <article>
-                <h3>📢 최근 공지 및 업데이트</h3>
-                <p><strong>[업데이트] 여행 앨범에 무한 반복 배경음악 및 사진첩 경로 패치 완료!</strong></p>
+                <!-- 최근 공지 및 업데이트 정보 -->
+                <article>
+                    <h3>📢 최근 공지 및 업데이트</h3>
+                    <p><strong>[업데이트] 여행 앨범에 무한 반복 배경음악 및 사진첩 경로 패치 완료!</strong></p>
+                    <p>
+                        오디오 자동 재생 관련 최신 브라우저 정책을 분석하고, 로컬 디렉터리 경로를 정밀 재조정하여
+                        시각적 흐름과 배경 음악이 완벽히 조화되는 여행 앨범 고도화를 마쳤습니다.
+                    </p>
+                    <p><small>작성일: 2026년 7월 15일</small></p>
+                </article>
+
+                <br>
+
+                <!-- 이달의 베스트 컷 -->
+                <article>
+                    <h3>📸 이달의 베스트 컷</h3>
+                    <p>
+                        <img src="../media/gwangju.jpg" alt="광주 풍경" width="480"><br>
+                        <small>내 삶의 든든한 중심이 되어주는 활기찬 광주광역시의 정취 (2026년 촬영)</small>
+                    </p>
+                </article>
+            </main>
+
+            <!-- [필수 3] <aside>: 사이드바 영역 -->
+            <aside class="hub-aside">
+                <h3>📍 실시간 정보</h3>
+                <p><strong>현재 위치:</strong> 광주광역시 광산구 📍</p>
                 <p>
-                    오디오 자동 재생 관련 최신 브라우저 정책을 분석하고, 로컬 디렉터리 경로를 정밀 재조정하여
-                    시각적 흐름과 배경 음악이 완벽히 조화되는 여행 앨범 고도화를 마쳤습니다.
+                    <strong>추천 학습 사이트:</strong><br>
+                    <a href="https://www.w3schools.com" target="_blank">W3Schools 온라인 명세서</a>
                 </p>
-                <p><small>작성일: 2026년 7월 15일</small></p>
-            </article>
-
-            <br>
-
-            <!-- 이달의 베스트 컷 이미지 정보 단락 -->
-            <article>
-                <h3>📸 이달의 베스트 컷</h3>
-                <p>
-                    <!-- 미디어 폴더의 경로를 매핑하여 이미지를 호출합니다. -->
-                    <img src="../media/gwangju.jpg" alt="광주 풍경" width="480"><br>
-                    <small>내 삶의 든든한 중심이 되어주는 활기찬 광주광역시의 정취 (2026년 촬영)</small>
-                </p>
-            </article>
-        </main>
+            </aside>
+        </div>
 
         <hr>
 
-        <!-- [필수 3] <aside>: 부가적인 실시간 정보 및 사이드바 요소 배치 -->
-        <aside>
-            <h3>📍 실시간 정보</h3>
-            <p><strong>현재 위치:</strong> 광주광역시 광산구 📍</p>
-            <p>
-                <strong>추천 학습 사이트:</strong>
-                <a href="https://www.w3schools.com" target="_blank">W3Schools 온라인 명세서</a>
-            </p>
-        </aside>
-
-        <hr>
-
-        <!-- 푸터 영역: 제작자 정보 및 저작권 표시 -->
+        <!-- 푸터 영역 -->
         <footer>
             <p>이메일 문의: <a href="mailto:jang961111@gmail.com">jang961111@gmail.com</a></p>
-            <p><small>© 2026 장병헌 포트폴리오. 본 페이지의 모든 태그는 웹 표준 HTML5 시맨틱 태그로 엄격히 마크업되었습니다.</small></p>
+            <p><small>© 2026 장병헌 포트폴리오. 모든 태그는 웹 표준 HTML5 시맨틱 태그로 작성되었습니다.</small></p>
         </footer>
     </div>
 </body>

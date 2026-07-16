@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    <!-- [미션 2-1] 모든 컨텐츠를 감싸 가운데 정렬을 수행하는 container -->
+    <!-- [미션 2-1] 모든 콘텐츠를 감싸 가운데 정렬을 수행하는 container -->
     <div class="container">
 
         <!-- 1. 타이틀 및 배경음악 영역 -->
@@ -30,44 +30,49 @@
         <p>각 지역에서 느꼈던 고유한 분위기와 힐링의 순간들을 사진으로 공유합니다.</p>
 
         <!-- 
-          [미션 2-2] 각 여행지 단락을 <div class="trip-card">로 변경하여 
-          박스 모델(배경색, 테두리, 패딩, 마진)이 적용된 개별 '리뷰 카드' 형태로 디자인을 업그레이드했습니다.
+          ★ [미션 4-2 수정 포인트] 
+          3열 바둑판 레이아웃(CSS Grid)을 적용하기 위해 
+          기존 카드의 상위에 공통 부모 요소인 <div class="trip-grid"> 컨테이너를 새로 배치했습니다.
         -->
-        <div class="trip-card">
-            <h3>📍 광주광역시 (Gwangju)</h3>
-            <img src="../media/gwangju.jpg" alt="광주 풍경">
-            <p>나의 활기찬 일상과 따뜻한 휴식이 공존하는 소중한 삶의 터전입니다.</p>
-        </div>
+        <div class="trip-grid">
+            
+            <div class="trip-card">
+                <h3>📍 광주광역시 (Gwangju)</h3>
+                <img src="../media/gwangju.jpg" alt="광주 풍경">
+                <p>나의 활기찬 일상과 따뜻한 휴식이 공존하는 소중한 삶의 터전입니다.</p>
+            </div>
 
-        <div class="trip-card">
-            <h3>📍 서울 (Seoul)</h3>
-            <img src="../media/seoul.jpg" alt="서울 별마당 도서관">
-            <p>수많은 사람들의 열정과 거대한 지식의 숲 속에서 새로운 영감을 자극받았던 순간입니다.</p>
-        </div>
+            <div class="trip-card">
+                <h3>📍 서울 (Seoul)</h3>
+                <img src="../media/seoul.jpg" alt="서울 별마당 도서관">
+                <p>수많은 사람들의 열정과 거대한 지식의 숲 속에서 새로운 영감을 자극받았던 순간입니다.</p>
+            </div>
 
-        <div class="trip-card">
-            <h3>📍 용인 (Yong-in)</h3>
-            <img src="../media/yong-in.jpg" alt="신한은행xSSAFY 해커톤">
-            <p>첫 해커톤 현장입니다. 팀원들과 소중한 경험을 했던 기억의 장소입니다.</p>
-        </div>
+            <div class="trip-card">
+                <h3>📍 용인 (Yong-in)</h3>
+                <img src="../media/yong-in.jpg" alt="신한은행xSSAFY 해커톤">
+                <p>첫 해커톤 현장입니다. 팀원들과 소중한 경험을 했던 기억의 장소입니다.</p>
+            </div>
 
-        <div class="trip-card">
-            <h3>📍 나주 (Naju)</h3>
-            <img src="../media/Naju.jpg" alt="나주 하얀집">
-            <p>역사 깊은 정갈한 곰탕을 맛보며, 정성이 듬뿍 담긴 음식의 맛을 느꼈던 맛집 투어입니다.</p>
-        </div>
+            <div class="trip-card">
+                <h3>📍 나주 (Naju)</h3>
+                <img src="../media/Naju.jpg" alt="나주 하얀집">
+                <p>역사 깊은 정갈한 곰탕을 맛보며, 정성이 듬뿍 담긴 음식의 맛을 느꼈던 맛집 투어입니다.</p>
+            </div>
 
-        <div class="trip-card">
-            <h3>📍 광양 (Gwangyang)</h3>
-            <img src="../media/gwangyang.jpg" alt="광양 시립 도서관">
-            <p>지식을 채우고 조용히 나를 정리할 수 있는 고요한 도서관에서 내면을 돌아보며 힐링했던 순간입니다.</p>
-        </div>
+            <div class="trip-card">
+                <h3>📍 광양 (Gwangyang)</h3>
+                <img src="../media/gwangyang.jpg" alt="광양 시립 도서관">
+                <p>지식을 채우고 조용히 나를 정리할 수 있는 고요한 도서관에서 내면을 돌아보며 힐링했던 순간입니다.</p>
+            </div>
 
-        <div class="trip-card">
-            <h3>📍 나의 가장 든든한 친구</h3>
-            <img src="../media/Gwangju-si.jpg" alt="대운이와 추억">
-            <p>친구와 함께 숙소에서 먹고 자며 롯데월드 할로윈 조형물을 만들었던 시간이였습니다.</p>
-        </div>
+            <div class="trip-card">
+                <h3>📍 나의 가장 든든한 친구</h3>
+                <img src="../media/Gwangju-si.jpg" alt="대운이와 추억">
+                <p>친구와 함께 숙소에서 먹고 자며 롯데월드 할로윈 조형물을 만들었던 시간이였습니다.</p>
+            </div>
+
+        </div> <!-- .trip-grid 닫기 -->
 
         <hr>
 
