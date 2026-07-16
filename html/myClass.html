@@ -9,12 +9,15 @@
 </head>
 
 <body>
+    <!-- [과제: 나의 강의 일정] 필수 Element: <table> <thead>(시간·요일) <tbody> <td>(rowspan/colspan 셀 병합) -->
+    <!-- [미션 2-1] 박스 모델 센터링 레이아웃 컨테이너 / [미션 2-3] table·th·td 스타일링은 style.css 9번 섹션 -->
     <div class="container">
 
         <h1>🙈 나의 주간 강의 및 몰입 일정표 ✌🏻</h1>
         <p>스칼라 2주차 교육 과정(7/20 ~ 7/24)과 자기개발 목표를 7 to 10 타임라인으로 구조화한 일정입니다.</p>
 
         <table border="1" cellpadding="8" cellspacing="0">
+            <!-- 필수: <thead> 시간·요일 헤더 행 -->
             <thead>
                 <tr bgcolor="#f2f2f2">
                     <th>시간대</th>
@@ -66,6 +69,7 @@
                 </tr>
 
 
+                <!-- 12:00 - 13:00 (점심시간 - colspan="5" 가로 셀 병합) -->
                 <tr align="center" bgcolor="#fff3cd">
                     <td><strong>12:00 - 13:00</strong></td>
                     <td colspan="5">🍱 <strong>맛있는 점심시간 (영양 잡힌 탄단지 고려!)</strong></td>
