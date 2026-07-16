@@ -11,7 +11,6 @@
 <body>
 
     <div class="container">
-        <!-- 헤더 영역 -->
         <header>
             <h1>장병헌의 유니버스 🚀</h1>
             <p>저의 프로필, 학습 내용, 여행 기록, 가입 양식을 한 곳에 모아둔 포털 Hub 페이지입니다.</p>
@@ -19,7 +18,6 @@
 
         <hr>
 
-        <!-- [필수 1] <nav>: Flexbox가 적용될 바로가기 영역 -->
         <nav class="hub-nav">
             <h3>📂 바로가기 메뉴</h3>
             <ul>
@@ -33,16 +31,10 @@
 
         <hr>
 
-        <!-- 
-          ★ 구조 변경 포인트: 
-          main과 aside를 가로로 배치하기 위해 공통 부모 요소인 .content-wrapper를 신설했습니다.
-        -->
         <div class="content-wrapper">
-            <!-- [필수 2] <main>: 본문 영역 -->
             <main>
                 <h2>📌 오늘의 주요 소식</h2>
 
-                <!-- 최근 공지 및 업데이트 정보 -->
                 <article>
                     <h3>📢 최근 공지 및 업데이트</h3>
                     <p><strong>[업데이트] 여행 앨범에 무한 반복 배경음악 및 사진첩 경로 패치 완료!</strong></p>
@@ -55,7 +47,6 @@
 
                 <br>
 
-                <!-- 이달의 베스트 컷 -->
                 <article>
                     <h3>📸 이달의 베스트 컷</h3>
                     <p>
@@ -65,7 +56,6 @@
                 </article>
             </main>
 
-            <!-- [필수 3] <aside>: 사이드바 영역 -->
             <aside class="hub-aside">
                 <h3>📍 실시간 정보</h3>
                 <p><strong>현재 위치:</strong> 광주광역시 광산구 📍</p>
@@ -73,17 +63,78 @@
                     <strong>추천 학습 사이트:</strong><br>
                     <a href="https://www.w3schools.com" target="_blank">W3Schools 온라인 명세서</a>
                 </p>
+
+                <section class="game-section" style="margin-top: 25px; border-top: 1px solid #222226; padding-top: 15px;">
+                    <h3>🎮 미니 게임 존</h3>
+                    <p>심심할 때 즐기는 Up-Down 숫자 맞추기!</p>
+                    <button onclick="startGame()" style="
+                        font-family: inherit; font-size: 0.9rem; font-weight: 700;
+                        background-color: #3b82f6; color: #ffffff; border: none;
+                        padding: 10px 18px; border-radius: 6px; cursor: pointer; width: 100%;
+                        transition: background-color 0.2s ease;
+                    " onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">
+                        🎲 게임 시작하기
+                    </button>
+                </section>
+
+                <section class="tool-section" style="margin-top: 25px; border-top: 1px solid #222226; padding-top: 15px;">
+                    <h3>🛠️ 미니 도구 존</h3>
+                    <p>유용한 자바스크립트 가젯 컬렉션</p>
+                    
+                    <button onclick="checkGrade()" style="
+                        font-family: inherit; font-size: 0.9rem; font-weight: 700;
+                        background-color: #212529; color: #f1f3f5; border: 1px solid #343a40;
+                        padding: 10px 18px; border-radius: 6px; cursor: pointer; width: 100%;
+                        margin-bottom: 10px;
+                        transition: background-color 0.2s ease, border-color 0.2s ease;
+                    " onmouseover="this.style.backgroundColor='#343a40'; this.style.borderColor='#495057';" onmouseout="this.style.backgroundColor='#212529'; this.style.borderColor='#343a40';">
+                        📊 성적 계산 시작
+                    </button>
+
+                    <button onclick="showMyBag()" style="
+                        font-family: inherit; font-size: 0.9rem; font-weight: 700;
+                        background-color: #212529; color: #f1f3f5; border: 1px solid #343a40;
+                        padding: 10px 18px; border-radius: 6px; cursor: pointer; width: 100%;
+                        transition: background-color 0.2s ease, border-color 0.2s ease;
+                    " onmouseover="this.style.backgroundColor='#343a40'; this.style.borderColor='#495057';" onmouseout="this.style.backgroundColor='#212529'; this.style.borderColor='#343a40';">
+                        🎒 내 가방 속 보기
+                    </button>
+                </section>
+
+                <section class="weather-section" style="margin-top: 25px; border-top: 1px solid #222226; padding-top: 15px;">
+                    <h3>☁️ 실시간 기상 관측소</h3>
+                    <p>원하는 관측 도시를 선택해 보세요.</p>
+                    
+                    <select id="city-select" style="margin-bottom: 10px;">
+                        <option value="none">-- 도시 선택 --</option>
+                        <option value="35.1595,126.8526">광주광역시 (Gwangju)</option>
+                        <option value="37.5665,126.9780">서울특별시 (Seoul)</option>
+                        <option value="35.1796,129.0756">부산광역시 (Busan)</option>
+                        <option value="37.2636,127.0286">수원시 (Suwon)</option>
+                        <option value="33.4996,126.5312">제주특별자치도 (Jeju)</option>
+                    </select>
+
+                    <div id="weather-box">
+                        <div style="color: #8a8a93; font-size: 0.9rem; text-align: center; padding: 20px 0;">
+                            도시를 선택하시면 좌표가 표시됩니다. 🌍
+                        </div>
+                    </div>
+                </section>
             </aside>
         </div>
 
         <hr>
 
-        <!-- 푸터 영역 -->
         <footer>
             <p>이메일 문의: <a href="mailto:jang961111@gmail.com">jang961111@gmail.com</a></p>
             <p><small>© 2026 장병헌 포트폴리오. 모든 태그는 웹 표준 HTML5 시맨틱 태그로 작성되었습니다.</small></p>
         </footer>
     </div>
+
+    <script src="../script/upDown.js"></script>
+    <script src="../script/grade.js"></script>
+    <script src="../script/bag.js"></script>
+    <script type="module" src="../script/realtimeInfo.js"></script>
 </body>
 
 </html>
