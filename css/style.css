@@ -1,7 +1,7 @@
 /* ==========================================
-   1. 구글 웹폰트 직접 연동 (Pretendard)
+   1. [미션1-2] 구글 웹폰트 직접 연동 (Noto Sans KR)
    ========================================== */
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
 
 /* ==========================================
    2. [미션6-3 신규] 키프레임 애니메이션 정의 (등장 효과)
@@ -31,7 +31,7 @@
    3. 전체 배경 및 기본 텍스트 스타일링 (딥 블랙)
    ========================================== */
 body {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     background-color: #0b0b0d; /* 완전한 딥 블랙 */
     color: #e2e2e6;            /* 가독성 높은 부드러운 화이트 */
     line-height: 1.8;
