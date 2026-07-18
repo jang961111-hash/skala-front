@@ -60,6 +60,7 @@ SKALA-FRONT/
 │   └── style.css          # 전 페이지 공통 스타일 (CSS 변수 테마 + 미션별 번호 주석 구획)
 ├── script/
 │   ├── theme.js           # [추가] 주/야간 테마 전환 + localStorage 저장
+│   ├── bgm.js             # [추가] 여행 앨범 BGM 재생/일시정지 커스텀 플레이어
 │   ├── upDown.js          # Up-Down 숫자 맞추기 게임 (한/영 지원)
 │   ├── grade.js           # 3과목 성적 계산기 (한/영 지원)
 │   ├── bag.js             # 내 가방 속 물품 출력 (한/영 지원)
@@ -107,6 +108,7 @@ SKALA-FRONT/
 ### 5. myTrip.html — 여행 기록 앨범
 
 - **필수 요소**: `<audio><source>` 배경음악(자동재생·무한반복) · `<img>` 여행 사진 6장 · `<video><source>` 브이로그 영상(poster 썸네일 포함)
+- 배경음악은 곡 제목과 ▶️/⏸️ **재생·일시정지 토글 버튼**이 있는 커스텀 플레이어 카드(`script/bgm.js`)로 제어할 수 있습니다.
 - 여행 카드를 **CSS Grid 3열 바둑판**으로 배치하고(미션 4-2), 카드 호버 시 떠오름 + 그림자 강조 애니메이션을 적용했습니다(미션 6-2).
 
 ![myTrip.html 스크린샷](screenshots/myTrip.png)
@@ -166,6 +168,7 @@ SKALA-FRONT/
 | 🎒 내 가방 보기 | `script/bag.js` | 소지품 객체 배열 `myBag` 을 `for...in` 으로 순회, 종류·총 수량 집계 후 alert 출력 |
 | ☁️ 실시간 날씨 | `script/weatherAPI.js` + `script/realtimeInfo.js` | **모듈 분리**: 데이터 계층(`export async function getLiveWeather`)과 UI 계층(import + `change` 이벤트 + `innerHTML`)을 분리. `fetch` + `async/await` 로 Open-Meteo API 호출, 로딩 중 ⏳ 표시 → 기온·습도 렌더링, 온도별 아이콘·테마색 동적 매핑, 실패 시 예외 뷰 |
 | 🌗 테마 전환 | `script/theme.js` | `data-theme` 속성 토글 + localStorage 저장, 렌더링 전 적용으로 FOUC 방지, 버튼 아이콘·툴팁 동적 갱신 |
+| 🎵 BGM 플레이어 | `script/bgm.js` | 필수 `<audio autoplay loop>`를 유지한 채 곡 제목 + ▶️/⏸️ 토글 버튼 제공. `play/pause` 이벤트에 버튼 상태를 동기화해 **자동재생이 차단돼도 아이콘이 실제 상태와 일치** (한/영 라벨 지원) |
 
 ---
 
@@ -245,6 +248,7 @@ SKALA는 AI 리더를 키우는 과정입니다. 그래서 이 프로젝트는 *
 | 추가 실습 | 주/야간 테마 전환 | CSS 변수·data-theme·localStorage | `css/style.css` §2 + `script/theme.js` |
 | 추가 실습 | 한/영 페이지 전환 | lang 감지·JS 문구 i18n·영어 페이지 7종 | `html/*-en.html` + 각 script |
 | 추가 실습 | 공통 네비게이션 바 | sticky 상단 고정·현재 페이지 강조(aria-current)·반응형 | `html/*.html` + `css/style.css` §14 |
+| 추가 실습 | BGM 커스텀 플레이어 | audio 제어 API·재생/일시정지 토글·이벤트 상태 동기화 | `script/bgm.js` + `css/style.css` §15 |
 | 추가 실습 | GitHub Pages 배포 | 정적 호스팅·루트 리다이렉트 | `index.html` + [Live Demo](https://jang961111-hash.github.io/skala-front/) |
 
 각 HTML 파일에는 `<!-- [과제: ...] 필수 Element: ... -->` 형식의 주석으로 해당 블록이 어떤 과제 요구사항을 충족하는지 명시해 두었습니다.

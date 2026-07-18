@@ -36,11 +36,18 @@
         <p>치열한 일상과 뜨거운 도전 속에서, 잠시 쉼표를 찍고 영감을 채워주었던 소중한 발자취입니다.</p>
 
         <!-- 필수: <audio><source> 배경음악 (자동재생 + 무한반복) -->
-        <p>🎵 <strong>어울리는 배경음악과 함께 여행 감상하기 (무한 반복 재생 적용):</strong></p>
-        <audio controls autoplay loop>
-            <source src="../media/bgm.mp3" type="audio/mpeg">
-            브라우저가 오디오 태그를 지원하지 않습니다.
-        </audio>
+        <!-- [추가 실습] 곡 제목 + 재생/일시정지 토글 버튼이 있는 커스텀 BGM 플레이어 (script/bgm.js) -->
+        <div class="bgm-player">
+            <button id="bgm-toggle" type="button" aria-label="배경음악 재생/일시정지">⏸️</button>
+            <div class="bgm-info">
+                <strong class="bgm-title">🎵 여행 배경음악 — Travel BGM</strong>
+                <span class="bgm-caption">어울리는 배경음악과 함께 여행 감상하기 (무한 반복 재생)</span>
+            </div>
+            <audio id="bgm" controls autoplay loop hidden>
+                <source src="../media/bgm.mp3" type="audio/mpeg">
+                브라우저가 오디오 태그를 지원하지 않습니다.
+            </audio>
+        </div>
 
         <hr>
 
@@ -113,6 +120,8 @@
         <p>🔙 <a href="index.html"><strong>메인 환영 인사 페이지로 돌아가기</strong></a></p>
     </div>
 
+    <!-- [추가 실습] BGM 커스텀 플레이어 컨트롤러 -->
+    <script src="../script/bgm.js"></script>
 </body>
 
 </html>

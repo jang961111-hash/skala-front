@@ -33,11 +33,18 @@
         <h1>✈️ My Special Travel Album</h1>
         <p>Precious footprints that gave me pause and inspiration amid an intense, passionate daily life.</p>
 
-        <p>🎵 <strong>Enjoy the album with matching background music (looping playback):</strong></p>
-        <audio controls autoplay loop>
-            <source src="../media/bgm.mp3" type="audio/mpeg">
-            Your browser does not support the audio tag.
-        </audio>
+        <!-- [Extra] Custom BGM player with track title + play/pause toggle (script/bgm.js) -->
+        <div class="bgm-player">
+            <button id="bgm-toggle" type="button" aria-label="Play/pause background music">⏸️</button>
+            <div class="bgm-info">
+                <strong class="bgm-title">🎵 Travel BGM — Background Music</strong>
+                <span class="bgm-caption">Enjoy the album with matching background music (looping playback)</span>
+            </div>
+            <audio id="bgm" controls autoplay loop hidden>
+                <source src="../media/bgm.mp3" type="audio/mpeg">
+                Your browser does not support the audio tag.
+            </audio>
+        </div>
 
         <hr>
 
@@ -108,6 +115,8 @@
         <p>🔙 <a href="index-en.html"><strong>Back to the main welcome page</strong></a></p>
     </div>
 
+    <!-- [Extra] Custom BGM player controller -->
+    <script src="../script/bgm.js"></script>
 </body>
 
 </html>

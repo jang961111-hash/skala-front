@@ -818,3 +818,58 @@ input[type="reset"]:active {
         font-size: 0.85rem;
     }
 }
+
+/* ==========================================
+   15. [추가 실습] myTrip.html: BGM 커스텀 플레이어 카드
+   - 필수 <audio autoplay loop>는 hidden으로 유지하고, 곡 제목과
+     재생/일시정지 토글 버튼(script/bgm.js)을 카드 형태로 제공합니다.
+   ========================================== */
+.bgm-player {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 20px 0 10px;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* 재생/일시정지 토글 — 원형 포인트 버튼 */
+.bgm-player button {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+    line-height: 1;
+    background-color: var(--accent);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.bgm-player button:hover {
+    background-color: var(--accent-strong);
+    transform: scale(1.06);
+}
+
+.bgm-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.bgm-title {
+    color: var(--text-strong);
+    font-size: 1rem;
+}
+
+.bgm-caption {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
