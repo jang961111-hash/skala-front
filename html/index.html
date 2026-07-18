@@ -12,11 +12,23 @@
 
 <body>
 
-    <!-- [추가 실습] 우상단 고정 도구: 주/야간 테마 전환 버튼 + 한/영 페이지 전환 링크 -->
-    <div class="page-tools">
-        <button id="theme-toggle" type="button" aria-label="테마 전환">☀️</button>
-        <a class="lang-toggle" href="index-en.html" title="View this page in English">EN</a>
-    </div>
+    <!-- [추가 실습] 전 페이지 공통 사이트 헤더: 브랜드 홈 링크 + 페이지 이동 메뉴 + 테마/언어 도구 -->
+    <header class="site-header">
+        <a class="brand" href="index.html" title="메인 포털로 이동">🚀 장병헌의 유니버스</a>
+        <nav class="global-nav" aria-label="전체 페이지 이동">
+            <a class="active" aria-current="page" href="index.html">🏠 홈</a>
+            <a href="myProfile.html">🙋 소개</a>
+            <a href="myClass.html">📅 시간표</a>
+            <a href="myHoliday.html">🌴 휴일</a>
+            <a href="myTrip.html">✈️ 여행</a>
+            <a href="signUp.html">📝 회원가입</a>
+        </nav>
+        <!-- [추가 실습] 주/야간 테마 전환 + 한/영 페이지 전환 -->
+        <div class="page-tools">
+            <button id="theme-toggle" type="button" aria-label="테마 전환">☀️</button>
+            <a class="lang-toggle" href="index-en.html" title="View this page in English">EN</a>
+        </div>
+    </header>
 
     <!-- [과제: 포털 Hub] 필수 Element: <nav> <main> <aside> / [과제: 바로가기] <a> 링크 -->
     <!-- [미션 2-1] 박스 모델 센터링 레이아웃 컨테이너 -->

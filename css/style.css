@@ -182,15 +182,12 @@ hr {
 }
 
 /* ==========================================
-   7. [추가 실습] 우상단 고정 페이지 도구 (테마 전환 · 한/영 전환)
+   7. [추가 실습] 페이지 도구 (테마 전환 · 한/영 전환)
+   - §14 공통 사이트 헤더의 우측 영역에 배치됩니다.
    ========================================== */
 .page-tools {
-    position: fixed;
-    top: 16px;
-    right: 16px;
     display: flex;
     gap: 8px;
-    z-index: 100;
 }
 
 .page-tools button,
@@ -716,4 +713,108 @@ input[type="reset"]:hover {
 
 input[type="reset"]:active {
     transform: scale(0.96);
+}
+
+/* ==========================================
+   14. [추가 실습] 전 페이지 공통 사이트 헤더 (브랜드 + 이동 메뉴 + 페이지 도구)
+   - 어느 페이지에서든 뒤로가기 없이 다른 페이지로 한 번에 이동
+   - position: sticky로 스크롤해도 상단에 고정, 현재 페이지는 .active로 강조
+   - 메뉴 버튼은 index 바로가기 메뉴(§8 .hub-nav)와 같은 시각 언어(8px 라운드
+     사각 버튼 · 호버 시 떠오름)를 재사용해 페이지 간 이동 흐름이 자연스럽습니다.
+   ========================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    padding: 12px 24px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* 좌측 브랜드(사이트 이름) — 클릭 시 메인 포털로 복귀 */
+.site-header .brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-strong);
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.site-header .brand:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* 중앙 이동 메뉴 — §8 .hub-nav 버튼과 동일한 디자인 언어 */
+.global-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;            /* 브랜드(좌)와 도구(우) 사이 중앙 배치 */
+}
+
+.global-nav a {
+    display: block;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--link);
+    border: 1px solid var(--border);
+    border-radius: 8px;        /* §8 hub-nav 버튼과 같은 라운드 사각 형태 */
+    white-space: nowrap;
+    transition: background-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+                border-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+                color 0.3s ease,
+                transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.global-nav a:hover {
+    background-color: var(--surface-2);
+    border-color: var(--accent);
+    text-decoration: none;
+    transform: translateY(-2px); /* [미션6-1 연계] hub-nav와 동일한 호버 떠오름 */
+}
+
+/* 현재 보고 있는 페이지 강조 (aria-current="page"와 짝을 이룸) */
+.global-nav a.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* [미션5 연계] 모바일: 브랜드+도구를 첫 줄에, 이동 메뉴를 아랫줄 전체 폭으로 */
+@media (max-width: 786px) {
+    .site-header {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .site-header .brand {
+        flex: 1;               /* 브랜드가 남는 폭을 차지해 도구를 우측 끝으로 밀어냄 */
+        order: 1;
+    }
+
+    .page-tools {
+        order: 2;
+    }
+
+    .global-nav {
+        order: 3;
+        width: 100%;
+        margin: 0;
+        gap: 8px;
+    }
+
+    .global-nav a {
+        padding: 7px 12px;
+        font-size: 0.85rem;
+    }
 }

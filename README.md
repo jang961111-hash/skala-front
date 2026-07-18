@@ -1,5 +1,12 @@
 # SKALA-FRONT — 장병헌의 유니버스 🚀
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-▶_바로가기-2ea44f?style=flat-square)](https://jang961111-hash.github.io/skala-front/)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![No Framework](https://img.shields.io/badge/framework-none-success?style=flat-square)
+![i18n](https://img.shields.io/badge/언어-한%2F영_이중지원-blueviolet?style=flat-square)
+
 SKALA Academy Full-stack Engineering 과정의 HTML / CSS / JavaScript 실습 과제를 하나의 **개인 포털 사이트**로 통합한 프로젝트입니다.
 프레임워크·빌드 도구 없이 **순수 HTML5 + CSS3 + Vanilla JavaScript(ES Modules)** 만으로 작성했으며, CSS 변수 기반 디자인 시스템으로 **주/야간 테마**와 **한/영 이중 언어**를 전 페이지에서 지원합니다.
 
@@ -138,6 +145,16 @@ SKALA-FRONT/
 
 ![영어 페이지 스크린샷](screenshots/index-en.png)
 
+### 3. 전 페이지 공통 사이트 헤더 (네비게이션 바)
+
+모든 페이지 상단에 고정(sticky) 사이트 헤더를 두어, 뒤로가기 없이 어느 페이지에서든 한 번에 이동할 수 있습니다.
+
+- **좌측 브랜드**(🚀 장병헌의 유니버스, 클릭 시 메인 복귀) · **중앙 이동 메뉴** · **우측 테마/언어 도구**의 3열 구성입니다.
+- 메뉴 버튼은 메인 포털 바로가기 메뉴(§8 `.hub-nav`)와 같은 시각 언어(8px 라운드 버튼·호버 떠오름)를 재사용해 페이지 간 이동 흐름이 자연스럽습니다.
+- 현재 보고 있는 페이지는 `.active` + `aria-current="page"`로 강조되어 위치를 항상 알 수 있습니다.
+- 한국어 페이지는 한국어 메뉴, 영어 페이지는 영어 메뉴로 연결되어 언어 흐름이 유지됩니다.
+- 모바일(786px 이하)에서는 브랜드+도구가 첫 줄, 이동 메뉴가 아랫줄 전체 폭으로 재배치되어 겹침이 없습니다.
+
 ---
 
 ## ⚡ JavaScript 기능 상세
@@ -149,6 +166,41 @@ SKALA-FRONT/
 | 🎒 내 가방 보기 | `script/bag.js` | 소지품 객체 배열 `myBag` 을 `for...in` 으로 순회, 종류·총 수량 집계 후 alert 출력 |
 | ☁️ 실시간 날씨 | `script/weatherAPI.js` + `script/realtimeInfo.js` | **모듈 분리**: 데이터 계층(`export async function getLiveWeather`)과 UI 계층(import + `change` 이벤트 + `innerHTML`)을 분리. `fetch` + `async/await` 로 Open-Meteo API 호출, 로딩 중 ⏳ 표시 → 기온·습도 렌더링, 온도별 아이콘·테마색 동적 매핑, 실패 시 예외 뷰 |
 | 🌗 테마 전환 | `script/theme.js` | `data-theme` 속성 토글 + localStorage 저장, 렌더링 전 적용으로 FOUC 방지, 버튼 아이콘·툴팁 동적 갱신 |
+
+---
+
+## 🤖 AI 협업 워크플로우 — 무엇을 AI에게 맡기고, 무엇을 직접 했는가
+
+SKALA는 AI 리더를 키우는 과정입니다. 그래서 이 프로젝트는 **AI를 숨기지 않고, AI를 어떻게 다뤘는지 자체를 산출물로** 남겼습니다.
+사용 도구는 **Claude Code(CLI, VS Code 연동)** 와 **Claude(웹)** 두 가지입니다.
+
+### 역할 분담 원칙
+
+| 구분 | 직접 수행 (사람) | AI에게 위임 |
+| --- | --- | --- |
+| **설계** | 페이지 정보구조(7페이지 포털 구성), 폴더 구조, 강의안 요구사항 → 코드 위치 매핑 체계(`<!-- [과제: ...] -->` 주석 규칙) | — |
+| **핵심 로직** | 시간표 셀 병합 설계(rowspan 3·5 + colspan 5), 날씨 위젯의 **데이터/UI 모듈 분리 결정**, CSS 변수 기반 테마 아키텍처 | 결정된 구조를 코드로 옮길 때 페어 프로그래밍 |
+| **반복 작업** | 초안 검수·문구 최종 결정 | 영어판 7페이지(`*-en.html`) 초안 생성, 반복 보일러플레이트 |
+| **디버깅** | 재현 조건 정리, 원인 가설 수립 | 가설 검증, 엣지 케이스(prompt 취소·빈값·범위 밖) 방어 코드 리뷰 |
+| **검증** | **전 라인 리뷰** — 설명할 수 없는 코드는 커밋하지 않음 | — |
+
+### 실제 작업 루프
+
+```
+1. Notion 실습 노트에 강의안 요구사항 정리 (필수 태그·미션 번호)
+2. 뼈대를 직접 구현 → 각 블록에 [과제: ...] 주석으로 요구사항 매핑
+3. Claude Code에 "이 미션 요구사항 기준으로 누락·개선점 리뷰" 요청
+4. 제안 중 이해되는 것만 채택 → 직접 수정 → 브라우저에서 동작 확인
+5. 커밋 메시지에 반영 내용 기록 → GitHub Pages 배포 확인
+```
+
+### 이 방식으로 얻은 것
+
+- **검증 가능성**: 모든 HTML 블록이 강의안 요구사항 주석과 1:1로 연결되어, 평가자가 코드만 열어도 "어느 미션을 어디서 충족했는지" 즉시 추적할 수 있습니다.
+- **AI 없이도 설명 가능한 코드**: AI가 제안한 코드도 이해한 것만 채택했기 때문에, 어느 파일의 어느 줄이든 **왜 그렇게 짰는지** 답할 수 있습니다.
+- **속도 × 깊이**: 영어판 7페이지 같은 반복 작업은 AI로 시간을 절약하고, 절약한 시간을 셀 병합·모듈 분리·테마 설계 같은 **구조 결정**에 재투자했습니다.
+
+> 💬 이 프로젝트에서 AI는 **타자수가 아니라 리뷰어**였습니다. 방향을 정하는 것은 항상 사람이었고, AI는 그 방향의 빈틈을 찾아주는 역할을 했습니다.
 
 ---
 
@@ -192,6 +244,7 @@ SKALA-FRONT/
 | JS | 날씨 모듈분리 | export / import / type="module" | `script/weatherAPI.js` + `script/realtimeInfo.js` |
 | 추가 실습 | 주/야간 테마 전환 | CSS 변수·data-theme·localStorage | `css/style.css` §2 + `script/theme.js` |
 | 추가 실습 | 한/영 페이지 전환 | lang 감지·JS 문구 i18n·영어 페이지 7종 | `html/*-en.html` + 각 script |
+| 추가 실습 | 공통 네비게이션 바 | sticky 상단 고정·현재 페이지 강조(aria-current)·반응형 | `html/*.html` + `css/style.css` §14 |
 | 추가 실습 | GitHub Pages 배포 | 정적 호스팅·루트 리다이렉트 | `index.html` + [Live Demo](https://jang961111-hash.github.io/skala-front/) |
 
 각 HTML 파일에는 `<!-- [과제: ...] 필수 Element: ... -->` 형식의 주석으로 해당 블록이 어떤 과제 요구사항을 충족하는지 명시해 두었습니다.

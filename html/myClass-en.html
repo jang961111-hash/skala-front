@@ -10,11 +10,23 @@
 </head>
 
 <body>
-    <!-- [Extra] Theme toggle + language switch -->
-    <div class="page-tools">
-        <button id="theme-toggle" type="button" aria-label="Toggle theme">☀️</button>
-        <a class="lang-toggle" href="myClass.html" title="이 페이지를 한국어로 보기">한국어</a>
-    </div>
+    <!-- [Extra] Shared site header: brand home link + page menu + theme/language tools -->
+    <header class="site-header">
+        <a class="brand" href="index-en.html" title="Back to the main portal">🚀 Byeongheon's Universe</a>
+        <nav class="global-nav" aria-label="Site pages">
+            <a href="index-en.html">🏠 Home</a>
+            <a href="myProfile-en.html">🙋 Profile</a>
+            <a class="active" aria-current="page" href="myClass-en.html">📅 Class</a>
+            <a href="myHoliday-en.html">🌴 Holiday</a>
+            <a href="myTrip-en.html">✈️ Trip</a>
+            <a href="signUp-en.html">📝 Sign Up</a>
+        </nav>
+        <!-- [Extra] Day/night theme toggle + Korean page link -->
+        <div class="page-tools">
+            <button id="theme-toggle" type="button" aria-label="Toggle theme">☀️</button>
+            <a class="lang-toggle" href="myClass.html" title="이 페이지를 한국어로 보기">한국어</a>
+        </div>
+    </header>
 
     <div class="container">
 
